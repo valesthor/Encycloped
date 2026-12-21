@@ -228,14 +228,14 @@ Encycloped/
 
 Este projeto foi idealizado, iterado e construído por meio de **vibe coding** em colaboração entre:
 
-* **[@valesthor](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fvalesthor)** — concepção do produto, direção de UX, testes práticos, curadoria de recursos e decisões de design.
+* **[@valesthor](https://github.com/valesthor)** — concepção do produto, direção de UX, testes práticos, curadoria de recursos e decisões de design.
 * **Gemini** — apoio na arquitetura, escrita, refatoração, depuração e documentação técnica.
 
 ---
 
 ## Licença
 
-Distribuído sob a **Licença MIT**. Consulte o arquivo [LICENSE](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fvalesthor%2FEncycloped%2Fblob%2Fmain%2FLICENSE) para o texto completo.
+Distribuído sob a **Licença MIT**. Consulte o arquivo [LICENSE](https://github.com/valesthor/Encycloped/blob/main/LICENSE) para o texto completo.
 
 ```text
 MIT License — Copyright (c) 2026 @valesthor
