@@ -965,7 +965,14 @@
     c.appendChild(el);
     setTimeout(() => el.remove(), 2200);
   };
-  const refreshIcons = (root) => { if (window.lucide?.createIcons) { if (root) window.lucide.createIcons({ nodes: [root] }); else window.lucide.createIcons(); } };
+  const refreshIcons = (root) => {
+    if (!window.lucide?.createIcons) return;
+    if (!root) { window.lucide.createIcons(); return; }
+    const nodes = [];
+    if (root.matches?.('[data-lucide]')) nodes.push(root);
+    if (root.querySelectorAll) root.querySelectorAll('[data-lucide]').forEach((n) => nodes.push(n));
+    if (nodes.length) window.lucide.createIcons({ nodes });
+  };
   const parseVideoEmbed = (url) => {
     const u = safeUrl(url);
     if (!u) return null;
@@ -1532,9 +1539,10 @@
     state.theme = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', state.theme);
     dbPut('preferences', { key: 'theme', value: state.theme });
-    document.getElementById('btn-theme').innerHTML = `<i data-lucide="${state.theme === 'dark' ? 'sun' : 'moon'}"></i>`;
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.innerHTML = `<i data-lucide="${state.theme === 'dark' ? 'sun' : 'moon'}"></i>`;
+    refreshIcons(btnTheme);
     if (state.board) renderAll(false);
-    else refreshIcons();
   };
 
   const closeAllDropdowns = () => document.querySelectorAll('.dropdown-menu.open').forEach((d) => d.classList.remove('open'));
