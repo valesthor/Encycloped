@@ -2,241 +2,144 @@
 
 # Encycloped
 
-**Quadro infinito interativo, estático e local-first para estudo, ensino, mapas mentais e apresentações.**
+**Quadro infinito interativo, estático e local-first para estudo, mapas mentais e apresentações.**
 
-Funciona 100% no navegador com **IndexedDB**, sem backend, sem login e pronto para **GitHub Pages**.
+100% no navegador com **IndexedDB**, sem backend, sem login e pronto para **GitHub Pages**.
 
 </div>
 
 ---
 
-## Sumário
+## Visão Geral
 
-* [Sobre o Projeto](#sobre-o-projeto)
-* [Principais Recursos](#principais-recursos)
-* [Guia Rápido de Uso](#guia-r%C3%A1pido-de-uso)
-* [Catálogo de Ferramentas e Objetos](#cat%C3%A1logo-de-ferramentas-e-objetos)
-* [Personalização e Estilos](#personaliza%C3%A7%C3%A3o-e-estilos)
-* [Menu de Contexto Inteligente](#menu-de-contexto-inteligente)
-* [Menu Lateral (Hambúrguer)](#menu-lateral-hamb%C3%BArguer)
-* [Atalhos de Teclado e Gestos](#atalhos-de-teclado-e-gestos)
-* [Perguntas Frequentes (FAQ)](#perguntas-frequentes-faq)
-* [Arquitetura e Dados Locais (IndexedDB)](#arquitetura-e-dados-locais-indexeddb)
-* [Limitações Técnicas e Solução de Problemas](#limita%C3%A7%C3%B5es-t%C3%A9cnicas-e-solu%C3%A7%C3%A3o-de-problemas)
-* [Vibe Coding e Créditos](#vibe-coding-e-cr%C3%A9ditos)
-* [Licença](#licen%C3%A7a)
+O **Encycloped** reúne a liberdade de um quadro infinito com blocos ricos para organizar conhecimento e montar aulas em desktop, tablet ou celular. Todo o conteúdo é salvo localmente no **IndexedDB** e pode ser exportado ou restaurado em `.encycloped.json`.
+
+* **Interface limpa:** rótulos curtos, tooltips contextuais, controles padronizados e temas claro/escuro com cores semânticas (`auto`).
+* **Renderização incremental:** adicionar, editar, mover ou interagir com um objeto não recria o restante do quadro, evitando recarregar iframes, vídeos, áudios, imagens e Markdown.
+* **Proteção contra cliques acidentais:** no modo edição, toda a área de mídias, links, iFrames e Markdown serve para selecionar e arrastar; links e badges de link exigem duplo clique para abrir (ou 1 clique no Modo Visualização).
+* **Persistência confiável:** salvamento automático com debounce e `flush` imediato ao sair ou ocultar a aba (`beforeunload` / `visibilitychange`), além de diretivas `no-cache`.
 
 ---
 
-## Sobre o Projeto
+## Ferramentas e Objetos
 
-O **Encycloped** nasceu inspirado em quadros livres como o Excalidraw, mas focado em **organizar conhecimento**, **montar aulas** e **criar apresentações interativas** em qualquer dispositivo (computador, tablet ou celular).
-
-Em vez de depender de servidores ou contas, tudo fica salvo localmente no próprio navegador do usuário por meio de **IndexedDB** — e pode ser exportado/importado em arquivo quando você quiser fazer backup ou compartilhar um quadro.
-
-> **Filosofia:** interface limpa, rótulos curtos (uma palavra com dicas em tooltip), controles padronizados no próprio design system, temas claro/escuro com alto contraste e modo de visualização que oculta toda a interface para apresentações.
-
----
-
-## Principais Recursos
-
-* **Quadro infinito responsivo:** pan, zoom com qualidade nítida (sem pixelização por cache de textura), pinça no toque e grade pontilhada alternável.
-* **Mapas mentais com ramificações reais:** linhas e setas magnéticas se conectam às âncoras dos objetos, acompanham o movimento e permitem recolher/expandir nós aninhados em vários níveis.
-* **Exclusão em cascata segura:** ao apagar um nó que possui filhos, você escolhe entre remover apenas aquele objeto ou toda a ramificação ligada a ele.
-* **Guias magnéticas e cotas em pixels:** durante o arraste, linhas de alinhamento e indicadores de distância em `px` aparecem nas quatro faces (topo, baixo, esquerda e direita) em relação aos vizinhos.
-* **Seleção translúcida:** arrastar no quadro cria uma área tracejada transparente para você enxergar exatamente o que está selecionando nos temas claro e escuro.
-* **Sem sobreposição ao criar:** ramificações e duplicações são deslocadas automaticamente para áreas livres, preservando conexões internas quando um conjunto com linhas é duplicado.
-* **Modo de visualização limpo:** oculta toda a barra superior, inspetor e menus, deixando apenas o botão de olho para sair.
-* **Documentação integrada:** a página **Documentação** dentro do app lê diretamente o arquivo `./README.md` na raiz do repositório.
-* **Exportação e importação:** salve backups completos dos seus quadros em JSON e restaure quando precisar.
-* **Zero diálogos nativos:** alertas, confirmações e formulários usam componentes próprios no design system do Encycloped.
-
----
-
-## Guia Rápido de Uso
-
-1. **Abra o `index.html`** (ou acesse o link publicado no GitHub Pages). O projeto inicia com um quadro em branco (`Meu Quadro`), pronto para uso.
-2. **Crie um objeto** usando a barra flutuante no topo (por exemplo, **Texto**, **Retângulo** ou **Tópico** em **Outros**).
-3. **Edite o conteúdo:**
-   * Clique duplo (ou toque duplo no celular) em **Texto**, **Retângulo** ou **Círculo** para editar diretamente no quadro.
-   * Clique duplo nos demais objetos (**Tópico**, **Código**, **Citação**, **Caixa**, **Lista**, **FAQ**, **Quiz**, **Dica**, **Imagem**) para abrir o editor dedicado.
-4. **Conecte ideias:** use a ferramenta **Linha** e arraste as pontas até as bolinhas magnéticas de um objeto, ou clique com o botão direito em qualquer objeto → **Ramificar**.
-5. **Organize e alinhe:** arraste livremente usando as guias magnéticas e as cotas em pixels, ou selecione vários objetos para usar **Alinhar**, **Distribuir** e **Agrupar**.
-6. **Personalize:** com um ou mais objetos selecionados, use o painel de estilos para ajustar cores, fonte (incluindo **Comic Shanns**), opacidade, bordas, cantos, setas e alinhamento.
-7. **Apresente:** clique no ícone de **olho** para entrar no modo de visualização sem distrações.
-
----
-
-## Catálogo de Ferramentas e Objetos
-
-A barra flutuante agrupa as ferramentas para manter a tela limpa e sempre exibe o ícone da ferramenta ativa dentro do respectivo menu:
-
-| Grupo | Ferramenta | Atalho | Função |
+| Grupo | Ferramenta | Atalho | Descrição |
 | :--- | :--- | :---: | :--- |
-| **Ações** | Selecionar | `V` | Seleciona, move, redimensiona, gira e edita objetos |
-| **Ações** | Mover | `H` | Arrasta livremente o quadro (ou segure `Espaço`) |
-| **Standalone** | Texto | `T` | Caixa de texto com edição inline |
-| **Formas** | Retângulo | `R` | Quadrado redimensionável livremente em retângulo |
-| **Formas** | Círculo | `O` | Círculo redimensionável livremente em elipse |
-| **Formas** | Linha | `L` | Linha conectável, conversível em seta de 1 ou 2 pontas (`Afiada`, `Curva`, `Dobrada`) |
-| **Outros** | Tópico | — | Botão de mapa mental (abre modal ou expande/recolhe ramificações) |
-| **Outros** | Código | — | Janela escura com destaque de sintaxe e cópia com 1 clique |
-| **Outros** | Citação | — | Bloco editorial com barra lateral, texto e autor/fonte |
-| **Outros** | Caixa | — | Caixa de seleção individual |
-| **Outros** | Lista | — | Lista ordenada ou não, com opção de caixas de seleção internas |
+| **Ações** | Selecionar | `V` | Seleciona, move, redimensiona, gira e edita |
+| **Ações** | Mover | `H` | Arrasta o quadro (ou segure `Espaço`) |
+| **Standalone** | Texto | `T` | Texto inline com formatação granular por seleção |
+| **Formas** | Retângulo | `R` | Retângulo livre com texto inline |
+| **Formas** | Círculo | `O` | Círculo/elipse com texto inline |
+| **Formas** | Linha | `L` | Conector magnético (`Afiada`, `Curva`, `Dobrada`) |
+| **Outros** | Tópico | — | Nó de mapa mental (ramificação colapsável ou modal) |
+| **Outros** | Markdown | — | Visualizador isolado (GFM, tabelas, HTML/CSS seguro e âncoras) |
+| **Outros** | Código | — | Destaque de sintaxe automático e cópia com 1 clique |
+| **Outros** | Citação | — | Bloco editorial com autor/fonte |
+| **Outros** | Caixa | — | Checkbox individual |
+| **Outros** | Lista | — | Ordenada ou marcadores, com checkboxes opcionais |
 | **Outros** | FAQ | — | Acordeão interativo de perguntas e respostas |
-| **Outros** | Quiz | — | Avaliação com escolha única ou múltipla, destaque visual e correção |
-| **Outros** | Dica | — | Balão informativo flutuante acionado por clique ou hover |
-| **Mídia** | Link | — | Cartão clicável que abre o destino em nova aba |
-| **Mídia** | Vídeo | — | Embed limpo sem barra de título (YouTube, Shorts, Vimeo ou MP4) |
-| **Mídia** | Áudio | — | Enviar arquivo (IndexedDB) ou link de MP3/OGG/WAV, Spotify, YouTube ou SoundCloud |
-| **Mídia** | Imagem | — | Enviar arquivo (IndexedDB) ou URL, com recorte integrado |
-| **Mídia** | Arquivo | — | PDF, Word, Excel, SVG etc.; clique em qualquer ponto do card para abrir/baixar |
-| **Standalone** | iFrame | — | Aceita tanto uma URL simples quanto a tag completa `<iframe src="...">` |
+| **Outros** | Quiz | — | Escolha única ou múltipla, correção e placar |
+| **Outros** | Dica | — | Balão flutuante por clique ou hover |
+| **Mídia** | Link | — | Cartão clicável (duplo clique em edição; 1 clique ao visualizar) |
+| **Mídia** | Vídeo | — | YouTube, Shorts, Vimeo ou MP4 |
+| **Mídia** | Áudio | — | Upload local (IndexedDB) ou MP3/OGG/WAV, Spotify, YouTube, SoundCloud |
+| **Mídia** | Imagem | — | Upload local ou URL, com recorte integrado (`zoom`, `X`, `Y`) |
+| **Mídia** | Arquivo | — | PDF, Office, SVG etc. |
+| **Standalone** | iFrame | — | Aceita URL ou tag `<iframe>` (extrai apenas atributos seguros) |
 
-<details> <summary><strong>Como funcionam os objetos interativos em detalhes</strong></summary>
+### Destaques dos Objetos Interativos
 
-* **Tópico:** pode ser configurado para **Ramificar** (alterna visibilidade de todos os nós descendentes conectados por linhas, mesmo quando existem sub-ramificações já recolhidas) ou abrir um **Modal** com texto estendido.
-* **Código:** oferece destaque de sintaxe automático para HTML/XML/SVG, CSS, JavaScript, Python, SQL, JSON e comandos de terminal (Bash/Shell), colorindo tags, atributos, IDs, strings, palavras-chave, comentários, números, funções e flags. O botão **Copiar** copia o conteúdo com um clique.
-* **Quiz:** permite múltiplas perguntas, seleção única ou múltipla, destaque imediato da alternativa marcada antes da correção, botão **Verificar** com placar e botão **Refazer**.
-* **Dica:** funciona tanto no modo de edição quanto no modo de visualização. No modo **Clique**, um clique rápido abre/fecha o balão sem conflitar com o arraste; no modo **Hover**, basta passar o mouse.
-* **Comentários:** qualquer objeto pode receber comentários. No desktop, passar o mouse sobre o selo numérico exibe o balão; no celular/tablet, toque uma vez para visualizar e toque novamente (ou clique no balão) para editar.
-* **iFrame seguro:** ao colar um código `<iframe ...>` completo, o Encycloped extrai apenas os atributos seguros (`src`, `title`, `width`, `height`) — nunca injeta HTML bruto na página.
-
-</details>
-
----
-
-## Personalização e Estilos
-
-O painel de estilos atualiza o DOM diretamente, evitando perda de foco enquanto você escolhe cores, digita ou move sliders.
-
-| Categoria | Opções disponíveis |
-| :--- | :--- |
-| **Texto** | Cor do texto, cor de fundo, tamanho da fonte, fonte (`Sans`, `Serif`, `Mono`, **Comic Shanns**), caixa alta/baixa, negrito, itálico, sublinhado, tachado, monoespaçado, alinhamento horizontal (`esquerda`, `centro`, `direita`, `justificado`) e vertical (`topo`, `meio`, `baixo`), opacidade |
-| **Formas** | Fundo, contorno, espessura do traço, estilo do traço (`sólido`, `tracejado`, `pontilhado`), arredondamento de cantos e opacidade |
-| **Linhas / Setas** | Cor, espessura, estilo do traço, ponta inicial e/ou final, tipo de seta (**Afiada**, **Curva** ou **Dobrada**) |
-| **Mídia / iFrame** | Fundo do contêiner, contorno, espessura, arredondamento de cantos e opacidade |
-
-> **Temas claro e escuro:** os objetos usam tokens semânticos (`auto`, `auto-soft`, `auto-primary`, `auto-success`, `auto-warning`) para se adaptarem automaticamente ao alternar o tema, mantendo contraste legível.
+* **Markdown nativo e isolado:** cada objeto armazena seu próprio conteúdo em `IndexedDB` (sem compartilhar estado entre cards). Usa `marked@12.0.2` (GFM, tabelas com rolagem horizontal, HTML/CSS inline seguro) e bloqueia execução de `<script>` e handlers `on*`.
+  * **Ancoragem interna:** links `#secao` (incluindo acentos, pontuação e `<a name="...">`) rolam suavemente dentro do próprio card sem alterar a URL do quadro.
+  * **Scroll direto:** girar a roda do mouse sobre o card rola o conteúdo mesmo sem ativar o modo de interação (`Ctrl/Cmd + Scroll` dá zoom).
+  * **Botão `Usar` / `Mover`:** aparece apenas no hover, seleção ou enquanto ativo, liberando rolagem touch e cliques em links sem perder a posição de rolagem ao sair.
+* **Mapas mentais e exclusão segura:** linhas se prendem às 4 âncoras e acompanham o movimento. Ao apagar um nó com filhos, você escolhe remover só o nó ou toda a ramificação.
+* **Comentários:** qualquer objeto aceita comentários (hover no selo numérico no desktop; toque no mobile).
+* **Modo Visualização:** oculta barras, inspetor e alças, mantendo apenas o botão de sair e liberando cliques diretos em links, mídias e Markdown.
 
 ---
 
-## Menu de Contexto Inteligente
+## Personalização e Texto Granular
 
-O menu de botão direito (ou toque longo em mobile/tablet) muda conforme **onde** e **em quê** você clica:
+O inspetor lateral atualiza o DOM ao vivo sem perder foco:
 
-* **No quadro vazio:** exibe apenas ações globais — `Colar`, `Selecionar tudo`, `Zoom` (`Aumentar`, `Diminuir`, `Ajustar`), `Ajustes` (`Grade`, `Encaixar`, `Centros`, `Tema`, `Visualizar`), `Desfazer`, `Refazer` e `Limpar`.
-* **Em objetos selecionados:** exibe apenas ações pertinentes ao tipo — por exemplo:
-  * `Editar` / `Editar texto` / `Editar seta` / `Recortar` (imagem)
-  * `Expandir` / `Recolher` (tópico) e `Ramificar`
-  * `Abrir` e `Traduzir` (para links e iFrames, abrindo via Google Tradutor em nova aba)
-  * `Marcar`/`Desmarcar`, `Link`, `Comentar`
-  * `Copiar`, `Duplicar`, `Estilos` (copiar/colar estilo), `Copiar link`
-  * `Camadas`, `Alinhar`/`Distribuir` (com 2+/3+ objetos), `Agrupar`/`Desagrupar`, `Inverter`, `Enquadrar`, `Bloquear`, `Apagar`
+* **Formatação granular de texto:** ao editar `Texto`, `Retângulo` ou `Círculo` e selecionar um trecho, **negrito**, **itálico**, **sublinhado**, **tachado**, **monoespaçado**, **fonte**, **tamanho**, **caixa**, **cor** e **fundo do texto** aplicam apenas à seleção (salvo em HTML sanitizado). Sem seleção de texto, continuam valendo para o objeto inteiro.
+* **Estilos gerais:** fundo, contorno (cor, espessura, estilo), arredondamento de cantos, opacidade, alinhamento horizontal/vertical e fontes (`Sans`, `Serif`, `Mono` e **Comic Shanns**).
+* **Guias e encaixe:** alinhamento magnético a bordas/centros com cotas em `px` nas quatro faces durante o arraste.
 
 ---
 
-## Menu Lateral (Hambúrguer)
-
-* **Quadros:** crie, renomeie, abra ou exclua seus quadros salvos localmente.
-* **Marcadores:** liste e navegue rapidamente para objetos marcados como favoritos.
-* **Importar:** restaure quadros a partir de um arquivo `.json` exportado anteriormente.
-* **Exportar:** baixe o quadro atual em formato `.json`.
-* **Documentação:** abre a página completa de documentação consumindo `./README.md` na raiz do projeto.
-
----
-
-## Atalhos de Teclado e Gestos
+## Atalhos e Gestos
 
 | Atalho / Gesto | Ação |
 | :--- | :--- |
-| `V` / `H` / `T` | Selecionar / Mover / Texto |
-| `R` / `O` / `L` | Retângulo / Círculo / Linha |
-| `Espaço` + arrastar | Mover o quadro temporariamente |
-| `Scroll` / Pinça | Zoom centrado no cursor ou nos dedos |
-| `Shift` + clique | Adicionar ou remover objeto da seleção |
-| `Duplo clique` / `Duplo toque` | Editar conteúdo do objeto |
-| `Toque longo` (mobile) | Abrir menu de contexto |
-| `Ctrl/Cmd + Z` | Desfazer |
-| `Ctrl/Cmd + Y` ou `Ctrl/Cmd + Shift + Z` | Refazer |
-| `Ctrl/Cmd + A` | Selecionar tudo |
-| `Ctrl/Cmd + C` / `Ctrl/Cmd + V` | Copiar / Colar |
-| `Ctrl/Cmd + D` | Duplicar (com deslocamento sem sobreposição) |
-| `Delete` / `Backspace` | Apagar seleção (pergunta se deseja apagar filhos) |
-| `Esc` | Fechar menus/modais e limpar seleção |
+| `V` / `H` / `T` / `R` / `O` / `L` | Selecionar / Mover / Texto / Retângulo / Círculo / Linha |
+| `Setas` / `Shift + Setas` | Mover seleção em `1px` / `10px` |
+| `Espaço` + arrastar | Pan temporário do quadro |
+| `Scroll` / Pinça | Zoom (ou rola o conteúdo quando sobre Markdown/listas/FAQ/quiz/código) |
+| `Shift` + clique | Seleção múltipla |
+| `Duplo clique` / `Duplo toque` | Editar objeto, abrir link/arquivo ou interagir com mídia/iFrame |
+| `Botão direito` / `Toque longo` | Menu de contexto adaptativo (camadas, alinhar, agrupar, inverter, estilos, traduzir iFrame/link) |
+| `Ctrl/Cmd + B / I / U` | Negrito / Itálico / Sublinhado (durante edição de texto) |
+| `Ctrl/Cmd + Enter` | Aplicar conteúdo no editor Markdown |
+| `Ctrl/Cmd + Z` / `Y` | Desfazer / Refazer |
+| `Ctrl/Cmd + A / C / V / D` | Selecionar tudo / Copiar / Colar / Duplicar |
+| `Delete` / `Backspace` | Apagar seleção |
+| `Esc` | Fechar menus/modais, sair de `Usar` e limpar seleção |
+
+### Experiência Mobile
+
+Em telas `<= 820px`, a barra de ferramentas permanece no topo com rolagem horizontal e menus abrindo para baixo, as alças de redimensionamento têm área de toque ampliada e o Markdown ativo usa rolagem vertical nativa (`touch-action: pan-y`).
 
 ---
 
-## Perguntas Frequentes (FAQ)
+## Arquitetura e Dados
 
-<details> <summary><strong>Meus dados vão para algum servidor?</strong></summary>
-
-Não. Todo o conteúdo dos quadros, preferências e arquivos enviados ficam armazenados apenas no **IndexedDB** do seu navegador. Se você limpar os dados do site ou trocar de dispositivo, exporte antes o quadro em JSON para fazer backup. </details>
-
-<details> <summary><strong>Como o Encycloped carrega a documentação interna?</strong></summary>
-
-Ao clicar em **Documentação** no menu lateral, a aplicação lê diretamente `./README.md` na raiz do projeto. Mantendo o arquivo `README.md` junto ao `index.html` no GitHub Pages, a documentação fica acessível diretamente dentro do app. </details>
-
-<details> <summary><strong>Todos os links externos abrem em nova aba?</strong></summary>
-
-Sim. Links, cartões de arquivo, ações de abrir iFrame e tradução usam `target="_blank" rel="noopener noreferrer"`. </details>
-
-<details> <summary><strong>Por que não é possível traduzir automaticamente o texto dentro de um iFrame externo?</strong></summary>
-
-Por segurança dos navegadores (*Same-Origin Policy*), uma página não tem permissão para ler ou modificar o DOM de um iframe hospedado em outro domínio. Para facilitar, o menu de contexto oferece a opção **Traduzir**, que abre a página diretamente no Google Tradutor em nova aba. </details>
-
----
-
-## Arquitetura e Dados Locais (IndexedDB)
-
-O projeto é uma aplicação web estática de arquivo único (`index.html`), com poucas dependências externas:
+Aplicação estática de arquivo único (`index.html`) com:
 
 * **Ícones:** [Lucide](https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js)
-* **Fonte opcional:** [Comic Mono / Comic Shanns](https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css) (com fallback para fontes do sistema)
-* **Favicon:** embutido em base64 no próprio `<head>`
+* **Markdown:** [Marked 12.0.2](https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js)
+* **Fonte opcional:** [Comic Mono / Comic Shanns](https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css)
 
-### Estrutura do IndexedDB (`encycloped_db`, v1)
-
-| Object Store | Chave | Conteúdo |
+| Object Store (`encycloped_db`, v1) | Chave | Conteúdo |
 | :--- | :--- | :--- |
-| `boards` | `id` | Metadados do quadro (`title`, `viewport`, `settings`, `objects`, timestamps) |
-| `assets` | `id` | Blobs de arquivos enviados localmente (imagens, áudios e documentos) |
-| `preferences` | `key` | Preferências da interface (como tema e último quadro aberto) |
-
-### Estrutura recomendada do repositório
+| `boards` | `id` | Título, `viewport`, `settings`, `objects` e timestamps |
+| `assets` | `id` | Arquivos enviados localmente (imagens, áudios, documentos) |
+| `preferences` | `key` | Tema e último quadro aberto |
 
 ```text
 Encycloped/
-├── index.html      # Aplicação principal (renomeie encycloped.html para index.html)
-├── README.md       # Documentação no GitHub e na página interna do app
+├── index.html      # Aplicação completa
+├── README.md       # Documentação no GitHub e dentro do app
 └── LICENSE         # Licença MIT
 ```
 
----
-
-## Limitações Técnicas e Solução de Problemas
-
-* **Avisos de `ERR_BLOCKED_BY_CLIENT` no console ao embutir YouTube:** são requisições internas de anúncios/telemetria do player bloqueadas por extensões de privacidade ou bloqueadores de anúncio. Não representam erro no Encycloped.
-* **Avisos de `Tracking Prevention blocked access to storage`:** proteção de privacidade do navegador (como Microsoft Edge) restringindo cookies de terceiros dentro de iframes externos. O projeto já usa `youtube-nocookie.com/embed/...` para minimizar esses avisos.
-* **Erro 153 no YouTube:** alguns ambientes de preview restritos removem o cabeçalho `Referer` exigido pelo YouTube. Quando publicado no GitHub Pages (com `referrerpolicy="strict-origin-when-cross-origin"`), o player funciona normalmente.
-* **Quadro antigo salvo no navegador:** se testar versões anteriores e quiser zerar tudo, clique com o botão direito no quadro vazio → **Limpar**, ou exclua os quadros antigos em **Quadros**.
+> **Documentação interna:** o botão **Documentação** no menu lateral carrega diretamente `./README.md` na raiz do repositório.
 
 ---
 
-## Vibe Coding e Créditos
+## FAQ Rápida
 
-Este projeto foi idealizado, iterado e construído por meio de **vibe coding** em colaboração entre:
+<details> <summary><strong>Meus dados vão para algum servidor?</strong></summary>
 
-* **[@valesthor](https://github.com/valesthor)** — concepção do produto, direção de UX, testes práticos, curadoria de recursos e decisões de design.
-* **Gemini** — apoio na arquitetura, escrita, refatoração, depuração e documentação técnica.
+Não. Tudo fica no **IndexedDB** do seu navegador. Use **Exportar** no menu lateral para gerar backups em `.encycloped.json`. </details>
+
+<details> <summary><strong>Posso executar JavaScript dentro do objeto Markdown?</strong></summary>
+
+Não. Por segurança, tags `<script>` e atributos de evento (`on*`) são removidos automaticamente na renderização. </details>
+
+<details> <summary><strong>Avisos do YouTube no console ou Erro 153?</strong></summary>
+
+`ERR_BLOCKED_BY_CLIENT` costuma vir de bloqueadores de anúncio; `Tracking Prevention` vem da restrição de cookies de terceiros (o app já usa `youtube-nocookie.com`). O Erro 153 ocorre apenas em previews restritos que removem o cabeçalho `Referer` — no GitHub Pages o player funciona normalmente. </details>
+
+<details> <summary><strong>Por que não traduzir automaticamente um iFrame externo?</strong></summary>
+
+Por segurança dos navegadores (*Same-Origin Policy*), não é possível alterar o DOM de outro domínio. O menu de contexto oferece **Traduzir**, abrindo a página no Google Tradutor em nova aba. </details>
 
 ---
 
-## Licença
+## Créditos e Licença
 
-Distribuído sob a **Licença MIT**. Consulte o arquivo [LICENSE](https://github.com/valesthor/Encycloped/blob/main/LICENSE) para o texto completo.
+Desenvolvido via **vibe coding** por **[@valesthor](https://github.com/valesthor)** com apoio do **Gemini**.
 
-```text
-MIT License — Copyright (c) 2026 @valesthor
-```
+Distribuído sob a [Licença MIT](https://github.com/valesthor/Encycloped/blob/main/LICENSE) — Copyright (c) 2026 @valesthor.
